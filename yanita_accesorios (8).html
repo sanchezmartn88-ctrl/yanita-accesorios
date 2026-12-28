@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#c87d5e">
+<title>Yanita Accesorios | Hecho con amor</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{terracota:'#C87D5E',terracotaDark:'#A05B40',arena:'#E6D5C3',tinta:'#3A2E2A',suave:'#6E5D57'}}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(180deg,#FDF8F3 0%,#F7EFE7 100%)}
+.serif{font-family:'Playfair Display',serif}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 30px -12px #8b5e462e}
+.pill{white-space:nowrap}
+</style>
+</head>
+<body class="text-tinta min-h-screen">
+<header class="sticky top-0 z-30 bg-white/85 backdrop-blur border-b border-arena/70">
+  <div class="max-w-6xl mx-auto px-4 h-[76px] flex items-center justify-between gap-3">
+    <a href="#" class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-terracota to-terracotaDark grid place-items-center text-white serif text-2xl shadow">Y</span>
+      <span><b class="serif text-xl sm:text-2xl block leading-tight">Yanita Accesorios</b><small class="uppercase tracking-[.18em] text-[10px] text-terracotaDark font-bold">Hecho con amor</small></span>
+    </a>
+    <a href="https://instagram.com/yanita_accesorios" target="_blank" rel="noopener" class="rounded-full bg-tinta text-white px-4 py-2 text-xs sm:text-sm font-semibold hover:bg-terracotaDark">@yanita_accesorios</a>
+  </div>
+</header>
+
+<section class="px-4 py-14 sm:py-20 text-center">
+  <div class="max-w-3xl mx-auto">
+    <span class="inline-block bg-white border border-arena rounded-full px-4 py-2 text-xs sm:text-sm text-terracotaDark font-bold mb-5">Creaciones artesanales · Temuco, Chile</span>
+    <h1 class="serif text-4xl sm:text-6xl font-bold leading-tight">Pequeños detalles,<br><i class="text-terracota">hechos con amor.</i></h1>
+    <p class="text-suave max-w-2xl mx-auto mt-5 leading-relaxed">Descubre accesorios tejidos, llaveros, aromatizantes para autos y creaciones personalizadas. Cada pieza tiene su propio encanto.</p>
+    <a href="#catalogo" class="inline-block mt-7 rounded-full bg-terracota hover:bg-terracotaDark text-white px-7 py-3 font-semibold shadow">Ver catálogo</a>
+  </div>
+</section>
+
+<main id="catalogo" class="max-w-6xl mx-auto px-4 pb-20">
+  <div class="text-center mb-7">
+    <h2 class="serif text-3xl sm:text-4xl font-bold">Nuestro catálogo</h2>
+    <p class="text-suave text-sm mt-2">Elige un producto para ver sus detalles.</p>
+  </div>
+  <div id="filters" class="flex gap-2 overflow-x-auto pb-4 mb-5"></div>
+  <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+</main>
+
+<section class="bg-white/75 border-y border-arena/70 px-4 py-12 text-center">
+  <div class="max-w-2xl mx-auto">
+    <h2 class="serif text-3xl font-bold">¿Tienes una idea?</h2>
+    <p class="text-suave mt-3">También hacemos pedidos personalizados. Cuéntanos qué tienes en mente y conversemos.</p>
+    <a href="https://instagram.com/yanita_accesorios" target="_blank" rel="noopener" class="inline-block mt-5 bg-tinta text-white rounded-full px-6 py-3 font-semibold hover:bg-terracotaDark">Hablar por Instagram</a>
+  </div>
+</section>
+
+<footer class="text-center px-4 py-8">
+  <p class="serif text-xl font-bold">Yanita Accesorios</p>
+  <p class="text-sm text-suave mt-1">Creaciones artesanales · Temuco, Chile</p>
+  <p class="text-xs text-suave/70 mt-3">© <span id="year"></span> Yanita Accesorios</p>
+</footer>
+
+<div id="modal" class="fixed inset-0 z-50 hidden bg-tinta/60 backdrop-blur-sm p-4 items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+ <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative max-h-[90vh] overflow-y-auto">
+  <button id="close" class="absolute right-3 top-3 z-10 rounded-full bg-white shadow w-10 h-10 text-xl" aria-label="Cerrar">×</button>
+  <div class="grid md:grid-cols-2">
+   <div class="bg-[#F7EFE7] min-h-64"><img id="mImg" class="w-full h-full object-cover min-h-64" alt=""></div>
+   <div class="p-6 sm:p-8">
+    <span id="mCat" class="text-xs uppercase tracking-widest font-bold text-terracotaDark"></span>
+    <h3 id="mTitle" class="serif text-2xl font-bold mt-2"></h3>
+    <p id="mPrice" class="text-2xl font-bold text-terracota mt-3"></p>
+    <p id="mDesc" class="text-suave leading-relaxed mt-4"></p>
+    <a id="mContact" href="https://instagram.com/yanita_accesorios" target="_blank" rel="noopener" class="block text-center bg-terracota hover:bg-terracotaDark text-white rounded-xl py-3 font-semibold mt-7">Consultar por Instagram</a>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script>
+const products = [
+{id:1,name:"Moñito Café con Rosa y Lazo",cat:"Moñitos",price:"$4.000",img:"IMG-20261226-WA0002.jpg",desc:"Moñito tejido a crochet en tono café claro, decorado con una rosa tejida y un delicado lazo."},
+{id:2,name:"Moñito Burdeo Hello Kitty",cat:"Moñitos",price:"$4.500",img:"IMG-20261226-WA0001.jpg",desc:"Moño largo en punto calado color burdeo con aplique decorativo y lazo rosa."},
+{id:3,name:"Moñito Burdeo Corazones Perla",cat:"Moñitos",price:"$4.200",img:"IMG-20261226-WA0004.jpg",desc:"Moño color burdeo en punto red con detalles de corazones y perlas."},
+{id:4,name:"Moñito Coral con Perlas",cat:"Moñitos",price:"$4.200",img:"IMG-20261226-WA0005.jpg",desc:"Moño tejido color coral, adornado con perlas."},
+{id:5,name:"Moñito Beige Corazón Brillante",cat:"Moñitos",price:"$4.500",img:"IMG-20261226-WA0003.jpg",desc:"Moño beige con un detalle de corazón brillante."},
+{id:6,name:"Moñito Fucsia Mariposa",cat:"Moñitos",price:"$4.500",img:"IMG-20261226-WA0010.jpg",desc:"Moño fucsia con forma de mariposa tejida y caídas largas."},
+{id:7,name:"Moñito Coral con Botón",cat:"Moñitos",price:"$3.800",img:"IMG-20261226-WA0007.jpg",desc:"Moño tejido coral con bordes ondeados y botón decorativo."},
+{id:8,name:"Moñito Turquesa con Perlas",cat:"Moñitos",price:"$4.000",img:"IMG-20261226-WA0009.jpg",desc:"Moño turquesa en punto calado con perlas."},
+{id:9,name:"Moñito Celeste Corazón",cat:"Moñitos",price:"$4.200",img:"IMG-20261226-WA0011.jpg",desc:"Moño celeste pastel con un detalle de corazón."},
+{id:10,name:"Moñito Rosa Palo con Perlas",cat:"Moñitos",price:"$4.200",img:"IMG-20261226-WA0012.jpg",desc:"Moño rosa palo tejido con delicadas perlitas."},
+{id:11,name:"Moñito Salmón Calado",cat:"Moñitos",price:"$3.500",img:"IMG-20261226-WA0028.jpg",desc:"Moño clásico y liviano en tono salmón pastel."},
+{id:12,name:"Llavero Búho Celeste",cat:"Llaveros",price:"$3.000",img:"IMG-20261226-WA0006.jpg",desc:"Llavero tejido con forma de búho celeste."},
+{id:13,name:"Llavero Búho Verde",cat:"Llaveros",price:"$3.000",img:"IMG-20261226-WA0008.jpg",desc:"Llavero tejido con forma de búho verde."},
+{id:14,name:"Llavero Frutilla",cat:"Llaveros",price:"$3.000",img:"IMG-20261226-WA0017.jpg",desc:"Frutilla tejida con relieve, ideal para llaves o mochila."},
+{id:15,name:"Llavero Tacita de Café",cat:"Llaveros",price:"$3.200",img:"IMG-20261226-WA0018.jpg",desc:"Mini tacita de café tejida con espuma en forma de corazón."},
+{id:16,name:"Llavero Tulipán / Flor Rosa",cat:"Llaveros",price:"$3.000",img:"IMG-20261226-WA0020.jpg",desc:"Flor tejida en tonos rosa y verde con argolla metálica."},
+{id:17,name:"Llavero Calas Blancas",cat:"Llaveros",price:"$3.500",img:"IMG-20261226-WA0014.jpg",desc:"Flores blancas tejidas con centro amarillo."},
+{id:18,name:"Aromatizador Girasol para Auto",cat:"Aromatizantes",price:"$4.000",img:"IMG-20261226-WA0025.jpg",desc:"Girasol tejido para colgar en el auto, con esencia aromática."},
+{id:19,name:"Aromatizador Pelota de Fútbol",cat:"Aromatizantes",price:"$4.500",img:"IMG-20261226-WA0026.jpg",desc:"Aromatizador tejido con diseño de pelota de fútbol."},
+{id:20,name:"Funda Turquesa con Flores",cat:"Libros y Estudio",price:"$12.000",img:"IMG-20261226-WA0030.jpg",desc:"Funda tejida para Biblia, agenda o cuaderno, con flores decorativas."},
+{id:21,name:"Funda Verde Agua con Margaritas",cat:"Libros y Estudio",price:"$12.500",img:"IMG-20261226-WA0029.jpg",desc:"Funda verde agua para libro o Biblia con margaritas tejidas."},
+{id:22,name:"Lapicero para Libro Fucsia",cat:"Libros y Estudio",price:"$5.000",img:"IMG-20261226-WA0013.jpg",desc:"Portalápices elástico para Biblia, agenda o cuaderno."},
+{id:23,name:"Lapicero para Libro Café",cat:"Libros y Estudio",price:"$5.000",img:"IMG-20261226-WA0016.jpg",desc:"Portalápices para libros en color café con botón decorativo."},
+{id:24,name:"Set Protector de Taza y Posavasos Rojo",cat:"Hogar y Otros",price:"$5.500",img:"IMG-20261226-WA0023.jpg",desc:"Set tejido para proteger tu taza e incluir un posavasos."},
+{id:25,name:"Set Protector de Taza y Posavasos Amarillo",cat:"Hogar y Otros",price:"$5.500",img:"IMG-20261226-WA0021.jpg",desc:"Conjunto tejido amarillo para tazas de té o café."},
+{id:26,name:"Set Protector de Taza y Posavasos Gris",cat:"Hogar y Otros",price:"$5.500",img:"IMG-20261226-WA0022.jpg",desc:"Set tejido gris para tu rincón de café."},
+{id:27,name:"Carterita Cruzada Diseño Casita",cat:"Hogar y Otros",price:"$10.000",img:"IMG-20261226-WA0024.jpg",desc:"Bolso cruzado tejido con forma de casita y detalles florales."}
+];
+const categories=["Todos",...new Set(products.map(p=>p.cat))];
+let active="Todos";
+const filters=document.getElementById("filters"),grid=document.getElementById("grid"),modal=document.getElementById("modal");
+function placeholder(p){return "https://placehold.co/700x700/"+({Moñitos:"C87D5E",Llaveros:"86A9A0",Aromatizantes:"D9A441","Libros y Estudio":"7C9C9A","Hogar y Otros":"B58C80"}[p.cat]||"C87D5E")+"/FFFFFF?text="+encodeURIComponent(p.name)}
+function render(){
+ filters.innerHTML="";
+ categories.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.className="pill rounded-full px-5 py-2.5 text-sm font-semibold "+(active===c?"bg-terracota text-white shadow":"bg-white border border-arena text-suave");b.onclick=()=>{active=c;render()};filters.appendChild(b)});
+ grid.innerHTML="";
+ products.filter(p=>active==="Todos"||p.cat===active).forEach(p=>{
+  const card=document.createElement("article");card.className="card bg-white rounded-3xl overflow-hidden border border-arena/70 shadow-sm cursor-pointer";
+  const img=document.createElement("img");img.src=p.img;img.alt=p.name;img.className="w-full aspect-square object-cover bg-[#F7EFE7]";img.onerror=()=>{img.onerror=null;img.src=placeholder(p)};
+  const content=document.createElement("div");content.className="p-5";
+  const cat=document.createElement("p");cat.className="text-[11px] uppercase tracking-widest text-terracotaDark font-bold";cat.textContent=p.cat;
+  const title=document.createElement("h3");title.className="serif text-xl font-bold mt-2";title.textContent=p.name;
+  const desc=document.createElement("p");desc.className="text-sm text-suave mt-2 leading-relaxed";desc.textContent=p.desc;
+  const bottom=document.createElement("div");bottom.className="flex justify-between items-center gap-3 mt-5 pt-4 border-t border-arena/60";
+  const price=document.createElement("strong");price.className="text-xl text-terracota";price.textContent=p.price;
+  const detail=document.createElement("span");detail.className="text-xs font-bold text-tinta bg-[#FDF8F3] border border-arena rounded-full px-3 py-2";detail.textContent="Ver detalles";
+  bottom.append(price,detail);content.append(cat,title,desc,bottom);card.append(img,content);card.onclick=()=>openProduct(p);grid.appendChild(card);
+ });
+}
+function openProduct(p){
+ const img=document.getElementById("mImg");img.src=p.img;img.onerror=()=>{img.onerror=null;img.src=placeholder(p)};img.alt=p.name;
+ document.getElementById("mCat").textContent=p.cat;document.getElementById("mTitle").textContent=p.name;document.getElementById("mPrice").textContent=p.price;document.getElementById("mDesc").textContent=p.desc;
+ modal.classList.remove("hidden");modal.classList.add("flex");document.body.style.overflow="hidden";
+}
+function close(){modal.classList.add("hidden");modal.classList.remove("flex");document.body.style.overflow=""}
+document.getElementById("close").onclick=close;modal.onclick=e=>{if(e.target===modal)close()};document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+document.getElementById("year").textContent=new Date().getFullYear();render();
+</script>
+</body>
+</html>
